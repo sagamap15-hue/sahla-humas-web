@@ -1,0 +1,6 @@
+{
+  "name": "Sahla Aulia — Portofolio Pribadi",
+  "description": "Portofolio pribadi Sahla Aulia, mahasiswa Humas dan Komunikasi Digital UNJ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

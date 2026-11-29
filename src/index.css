@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #FAF9F7;
+  --color-surface: #FFFFFF;
+  --color-sage-50: #F2F6F3;
+  --color-sage-100: #E3EDE6;
+  --color-sage-200: #C5DACB;
+  --color-sage-600: #2D6A4F;
+  --color-sage-700: #214D3B;
+  --color-rose-50: #FDF3F5;
+  --color-rose-100: #FCE7EC;
+  --color-rose-200: #F8CED9;
+  --color-rose-500: #D65A78;
+  --color-rose-600: #BA4361;
+  --color-ink: #1D2420;
+  --color-ink-muted: #525E57;
+  --color-line: #E3E6E1;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    scroll-padding-top: 5.5rem;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sage-600);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
