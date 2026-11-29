@@ -27,7 +27,7 @@ export function ContactSection() {
 
     const subject = encodeURIComponent(`Halo Sahla Aulia — Pesan dari ${senderName.trim()}`);
     const body = encodeURIComponent(
-      `Halo Sahla,\n\n${messageBody.trim()}\n\nSalam,\n${senderName.trim()}`
+      `Halo Sahla,\n\n${messageBody.trim()}\n\nSalam hangat,\n${senderName.trim()}`
     );
 
     setFormStatus('ready');
@@ -45,16 +45,16 @@ export function ContactSection() {
               className="mt-2 font-display text-2xl font-bold tracking-tight text-[#1D2420] sm:text-3xl lg:text-4xl"
               style={{ textWrap: 'balance' }}
             >
-              Mari terhubung untuk kolaborasi komunikasi, konten, atau ilustrasi.
+              Yuk ngobrol atau kolaborasi bareng &lt;3
             </h2>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-[#525E57]">
-              Terbuka untuk diskusi proyek kampus, magang Humas &amp; Media Sosial, maupun proyek kreatif menggambar dan fotografi.
+              Kalau mau ajak kolaborasi konten, editing, kegiatan volunteer, mural, atau sekadar menyapa, boleh langsung hubungi lewat kontak di bawah ini ya ♡
             </p>
 
             <div className="mt-8 space-y-4">
               {/* Email Card */}
               <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E3E6E1] bg-white p-5 sm:flex-row sm:items-center">
-                <div className="flex items-center gap-3.5 min-w-0">
+                <div className="flex min-w-0 items-center gap-3.5">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F2F6F3] text-[#2D6A4F]">
                     <Mail className="h-5 w-5" aria-hidden="true" />
                   </div>
@@ -62,7 +62,7 @@ export function ContactSection() {
                     <p className="text-xs font-medium text-[#525E57]">Email</p>
                     <a
                       href={`mailto:${PROFILE.email}`}
-                      className="block truncate font-display text-base font-semibold text-[#1D2420] hover:text-[#2D6A4F] transition-colors"
+                      className="block truncate font-display text-base font-semibold text-[#1D2420] transition-colors hover:text-[#2D6A4F]"
                     >
                       {PROFILE.email}
                     </a>
@@ -95,7 +95,7 @@ export function ContactSection() {
                 rel="noopener noreferrer"
                 className="flex items-center justify-between gap-4 rounded-2xl border border-[#E3E6E1] bg-white p-5 transition-colors hover:border-[#F8CED9] hover:bg-[#FDF3F5]"
               >
-                <div className="flex items-center gap-3.5 min-w-0">
+                <div className="flex min-w-0 items-center gap-3.5">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FDF3F5] text-[#D65A78]">
                     <Instagram className="h-5 w-5" aria-hidden="true" />
                   </div>
@@ -116,7 +116,7 @@ export function ContactSection() {
                 rel="noopener noreferrer"
                 className="flex items-center justify-between gap-4 rounded-2xl border border-[#E3E6E1] bg-white p-5 transition-colors hover:border-[#C5DACB] hover:bg-[#F2F6F3]"
               >
-                <div className="flex items-center gap-3.5 min-w-0">
+                <div className="flex min-w-0 items-center gap-3.5">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F2F6F3] text-[#2D6A4F]">
                     <Linkedin className="h-5 w-5" aria-hidden="true" />
                   </div>
@@ -132,14 +132,14 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Right Column: Static-Safe Quick Message Composer */}
+          {/* Right Column: Quick Message Composer */}
           <div className="lg:col-span-6">
             <div className="rounded-2xl border border-[#E3E6E1] bg-white p-6 sm:p-8">
               <h3 className="font-display text-xl font-bold tracking-tight text-[#1D2420]">
-                Kirim Pesan Singkat
+                Kirim Pesan Singkat ♡
               </h3>
               <p className="mt-1.5 text-sm text-[#525E57]">
-                Tulis pesan Anda di sini, lalu lanjutkan langsung melalui aplikasi email Anda.
+                Tulis pesanmu di sini, nanti langsung terhubung ke aplikasi email kamu.
               </p>
 
               <form onSubmit={handleComposeMail} noValidate className="mt-6 space-y-4">
@@ -148,7 +148,7 @@ export function ContactSection() {
                     htmlFor="sender-name"
                     className="block text-xs font-semibold text-[#1D2420]"
                   >
-                    Nama Anda
+                    Nama Kamu
                   </label>
                   <input
                     id="sender-name"
@@ -178,20 +178,20 @@ export function ContactSection() {
                       setMessageBody(e.target.value);
                       if (formStatus !== 'idle') setFormStatus('idle');
                     }}
-                    placeholder="Ceritakan keperluan kolaborasi, magang, atau proyek kreatif Anda..."
+                    placeholder="Tulis keperluan kolaborasi, magang, atau sapaan hangatmu..."
                     className="mt-1.5 w-full resize-none rounded-xl border border-[#E3E6E1] bg-[#FAF9F7] px-4 py-3 text-sm text-[#1D2420] placeholder:text-[#8A968F] transition-colors focus:border-[#2D6A4F] focus:bg-white focus:outline-none"
                   />
                 </div>
 
                 {formStatus === 'error' && (
                   <p role="alert" className="text-xs font-medium text-[#BA4361]">
-                    Mohon isi nama dan pesan Anda terlebih dahulu sebelum mengirim.
+                    Isi nama dan pesan dulu ya sebelum mengirim.
                   </p>
                 )}
 
                 {formStatus === 'ready' && (
                   <p role="status" className="text-xs font-medium text-[#2D6A4F]">
-                    Membuka draf email menuju {PROFILE.email}...
+                    Membuka draf email ke {PROFILE.email}...
                   </p>
                 )}
 
@@ -200,7 +200,7 @@ export function ContactSection() {
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2D6A4F] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#214D3B]"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>Buka di Aplikasi Email</span>
+                  <span>Kirim Lewat Email</span>
                 </button>
               </form>
             </div>

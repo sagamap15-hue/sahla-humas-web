@@ -1,9 +1,4 @@
-import catIllustrationImg from '../assets/images/cute_cat_illustration_1795943105045.jpg';
-import drawingPortfolioImg from '../assets/images/work_drawing_sketchbook_1795943105901.jpg';
-import photographyPortfolioImg from '../assets/images/work_campus_photography_1795943106399.jpg';
-import prCampaignPortfolioImg from '../assets/images/work_pr_content_editing_1795943107067.jpg';
-
-export type SkillCategory = 'semua' | 'komunikasi' | 'visual';
+export type SkillCategory = 'semua' | 'komunikasi' | 'kreatif';
 
 export interface SkillItem {
   id: string;
@@ -16,7 +11,12 @@ export interface SkillItem {
   accent: 'green' | 'pink';
 }
 
-export type ProjectCategory = 'Semua' | 'Menggambar' | 'Fotografi' | 'Komunikasi & Editing';
+export type ProjectCategory =
+  | 'Semua'
+  | 'Editing & Konten'
+  | 'Scrapbook'
+  | 'Volunteer'
+  | 'Mural Tembok';
 
 export interface PortfolioProject {
   id: string;
@@ -27,6 +27,9 @@ export interface PortfolioProject {
   role: string;
   image: string;
   imageAlt: string;
+  imageFit?: 'cover' | 'contain';
+  secondaryImage?: string;
+  secondaryImageAlt?: string;
   summary: string;
   story: string;
   tools: string[];
@@ -41,11 +44,15 @@ export const PROFILE = {
   location: 'Jakarta, Indonesia',
   traits: ['Ceria', 'Dapat Diandalkan', 'Kalem'],
   headlineIntro:
-    'Mahasiswa Humas dan Komunikasi Digital UNJ yang memadukan strategi komunikasi yang hangat dengan kepekaan visual lewat fotografi, editing, dan menggambar.',
-  photoUrl: '/assets/aistudio/IMG_4939_e7cc41d4.jpeg',
-  photoAlt: 'Foto profil Sahla Aulia',
-  catImageUrl: catIllustrationImg,
-  catImageAlt: 'Ilustrasi kucing lembut bersama tanaman hijau dan bunga merah muda',
+    'Halo! Saya mahasiswa Humas dan Komunikasi Digital di Universitas Negeri Jakarta (UNJ). Saya suka editing konten, bikin scrapbook, ikut kegiatan volunteer, dan melukis mural tembok <3',
+  heroPhotoUrl: '/assets/aistudio/IMG_5091_54d3a34a.jpeg',
+  heroPhotoAlt: 'Foto profil Sahla Aulia tersenyum dengan bando mutiara',
+  gardenPhotoUrl: '/assets/aistudio/a34ae424-b992-4b49-b565-afb940b36b3f_68bcb2f4.jpeg',
+  gardenPhotoAlt: 'Sahla Aulia duduk di taman rumput hijau',
+  aboutPhotoUrl: '/assets/aistudio/IMG_4939_e7cc41d4.jpeg',
+  aboutPhotoAlt: 'Potret wajah Sahla Aulia',
+  volunteerBadgeUrl: '/assets/aistudio/F4F66880-9B99-4752-9919-11F65DC3EC8C_b994f4a8.jpeg',
+  volunteerBadgeAlt: 'Kartu identitas Community Member pameran Saling Sangga di Taman Stasiun Manggarai',
   email: 'sagamap15@gmail.com',
   instagramHandle: '@shlaauliaa',
   instagramUrl: 'https://www.instagram.com/shlaauliaa/',
@@ -55,123 +62,146 @@ export const PROFILE = {
 
 export const SKILLS: SkillItem[] = [
   {
-    id: 'public-relations',
+    id: 'editing',
     number: '01',
+    title: 'Editing & Content Creation',
+    category: 'kreatif',
+    categoryLabel: 'Kreatif & Konten',
+    description:
+      'Saya suka mengedit video pendek, foto, dan merapikan tampilan feed media sosial supaya enak dilihat dan pesannya gampang sampai ke audiens.',
+    highlights: ['Video Pendek', 'Editing Foto', 'Content Creation'],
+    accent: 'pink',
+  },
+  {
+    id: 'scrapbook',
+    number: '02',
+    title: 'Membuat Scrapbook',
+    category: 'kreatif',
+    categoryLabel: 'Kreatif & Kerajinan',
+    description:
+      'Saya senang menyusun scrapbook dengan guntingan kertas bermotif, foto cetak, stiker, dan tulisan tangan untuk menyimpan momen berharga bareng teman.',
+    highlights: ['Kolase Kertas', 'Desain Halaman', 'Menggambar'],
+    accent: 'green',
+  },
+  {
+    id: 'volunteer',
+    number: '03',
+    title: 'Kegiatan Volunteer',
+    category: 'komunikasi',
+    categoryLabel: 'Sosial & Komunitas',
+    description:
+      'Saya aktif ikut kegiatan volunteer—mulai dari mendampingi adik-adik belajar dan bermain sampai membantu acara komunitas di ruang publik.',
+    highlights: ['Pendampingan Anak', 'Komunitas', 'Kerja Tim'],
+    accent: 'pink',
+  },
+  {
+    id: 'mural',
+    number: '04',
+    title: 'Mural Tembok',
+    category: 'kreatif',
+    categoryLabel: 'Seni & Ruang Publik',
+    description:
+      'Melukis langsung di dinding bersama tim adalah salah satu kegiatan favorit saya karena seru melihat tembok polos berubah jadi lebih hidup dan berwarna.',
+    highlights: ['Melukis Dinding', 'Pemilihan Warna', 'Kolaborasi Tim'],
+    accent: 'green',
+  },
+  {
+    id: 'public-relations',
+    number: '05',
     title: 'Public Relations',
     category: 'komunikasi',
-    categoryLabel: 'Komunikasi & Strategi',
+    categoryLabel: 'Komunikasi & Humas',
     description:
-      'Merancang komunikasi publik yang tulus dan terstruktur—mulai dari penulisan siaran pers, manajemen relasi audiens, hingga menjaga citra positif secara konsisten.',
-    highlights: ['Penulisan Siaran Pers', 'Komunikasi Strategis', 'Relasi Publik'],
+      'Sebagai mahasiswa Humas dan Komunikasi Digital UNJ, saya belajar menulis siaran pers, membangun hubungan baik dengan audiens, dan menjaga citra kegiatan.',
+    highlights: ['Siaran Pers', 'Relasi Publik', 'Komunikasi Acara'],
     accent: 'green',
   },
   {
     id: 'social-media',
-    number: '02',
+    number: '06',
     title: 'Social Media Management',
     category: 'komunikasi',
-    categoryLabel: 'Komunikasi & Strategi',
+    categoryLabel: 'Komunikasi & Digital',
     description:
-      'Mengelola ritme publikasi media sosial secara teratur dengan kalender editorial, riset tren audiens muda, dan interaksi komunitas yang ramah.',
-    highlights: ['Kalender Konten', 'Analisis Engagement', 'Komunitas Digital'],
-    accent: 'pink',
-  },
-  {
-    id: 'content-creation',
-    number: '03',
-    title: 'Content Creation',
-    category: 'komunikasi',
-    categoryLabel: 'Komunikasi & Strategi',
-    description:
-      'Mengubah ide sederhana menjadi narasi visual dan tulisan yang relevan, komunikatif, serta mudah dinikmati di berbagai kanal digital.',
-    highlights: ['Copywriting', 'Storytelling Digital', 'Konsep Kampanye'],
-    accent: 'green',
-  },
-  {
-    id: 'photography',
-    number: '04',
-    title: 'Fotografi',
-    category: 'visual',
-    categoryLabel: 'Kreatif & Visual',
-    description:
-      'Menangkap momen keseharian, kegiatan kampus, dan potret human-interest dengan komposisi bersih serta pemanfaatan cahaya alami yang menenangkan.',
-    highlights: ['Dokumentasi Kegiatan', 'Pencahayaan Alami', 'Komposisi Editorial'],
-    accent: 'pink',
-  },
-  {
-    id: 'editing',
-    number: '05',
-    title: 'Editing',
-    category: 'visual',
-    categoryLabel: 'Kreatif & Visual',
-    description:
-      'Menyelaraskan tone warna foto dan alur video pendek agar pesan komunikasi tersampaikan rapi, estetis, dan nyaman dipandang.',
-    highlights: ['Color Grading Lembut', 'Short-Form Video', 'Kurasi Feed Visual'],
-    accent: 'green',
-  },
-  {
-    id: 'drawing',
-    number: '06',
-    title: 'Menggambar',
-    category: 'visual',
-    categoryLabel: 'Kreatif & Visual',
-    description:
-      'Menyalurkan imajinasi lewat sketsa manual dan ilustrasi bertema botani, karakter manis, hingga kucing—memberi sentuhan personal pada karya visual.',
-    highlights: ['Sketsa & Fine-Liner', 'Ilustrasi Karakter', 'Eksplorasi Palet Warna'],
+      'Terbiasa menyusun jadwal unggahan, menulis caption yang ramah, serta memantau interaksi akun kampanye agar tetap aktif dan konsisten.',
+    highlights: ['Jadwal Konten', 'Copywriting', 'Fotografi'],
     accent: 'pink',
   },
 ];
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
-    id: 'drawing-catatan-pagi',
+    id: 'editing-wearloop',
     number: '01',
-    title: 'Seri Ilustrasi "Catatan Pagi & Flora"',
-    category: 'Menggambar',
+    title: 'Editing & Konten TikTok @wearloop5',
+    category: 'Editing & Konten',
     year: '2026',
-    role: 'Ilustrator & Kreator',
-    image: drawingPortfolioImg,
-    imageAlt: 'Buku sketsa terbuka berisi gambar tangan bunga mawar liar, daun hijau sage, dan karakter hewan menggemaskan',
+    role: 'Content Creator & Video Editor',
+    image: '/assets/aistudio/IMG_6839_b3c9aa04.png',
+    imageAlt: 'Tampilan akun TikTok WearLoop dengan tiga konten video bertema rewear restyle repeat',
+    imageFit: 'contain',
     summary:
-      'Koleksi sketsa manual dan ilustrasi warna bertema botani serta karakter menggemaskan dengan nuansa hijau sage dan merah muda lembut.',
+      'Mengedit video pendek dan mengelola tampilan konten kampanye WearLoop bertema pakai ulang outfit agar tampil percaya diri.',
     story:
-      'Menggambar adalah ruang tenang bagi saya untuk menjaga kepekaan warna dan detail. Dalam seri buku sketsa ini, saya menggabungkan garis fine-liner yang rapi dengan sapuan pensil warna lembut—menciptakan suasana ceria namun tetap kalem seperti teman bercerita di pagi hari.',
-    tools: ['Fine-Liner Ink', 'Pensil Warna', 'Kertas Sketsa Bertekstur'],
-    deliverables: ['12 Halaman Ilustrasi Botani', 'Eksplorasi Karakter Lucu', 'Palet Warna Pink & Hijau'],
+      'Di proyek ini saya mengerjakan konsep visual, pengambilan gambar, sampai proses editing video supaya terasa ringan dan akrab untuk anak muda. Setiap sampul video disusun seragam dengan bingkai polaroid agar halaman akunnya rapi saat dibuka <3',
+    tools: ['CapCut / Video Editing', 'Layout Sampul Feed', 'Copywriting'],
+    deliverables: ['3 Video Kampanye WearLoop', 'Konsep Visual Konsisten', 'Pengelolaan Akun @wearloop5'],
     accent: 'pink',
   },
   {
-    id: 'photography-studio-kampus',
+    id: 'scrapbook-lamo',
     number: '02',
-    title: 'Dokumentasi Visual Studio Komunikasi UNJ',
-    category: 'Fotografi',
-    year: '2026',
-    role: 'Fotografer & Visual Storyteller',
-    image: photographyPortfolioImg,
-    imageAlt: 'Meja studio komunikasi kampus dengan kamera mirrorless, roll film, tanaman hijau, dan buku catatan merah muda di dekat jendela',
+    title: 'Scrapbook & Bingkai Kenangan — LAMO Diary',
+    category: 'Scrapbook',
+    year: '2025',
+    role: 'Pembuat Scrapbook & Ilustrasi',
+    image: '/assets/aistudio/83DF9081-5D68-41F4-B439-5AD0487E01F0_69319d55.jpeg',
+    imageAlt: 'Buku scrapbook LAMO diary lengkap dengan kolase huruf, photostrip, gambar tangan, dan bingkai foto persahabatan',
+    imageFit: 'cover',
     summary:
-      'Rangkaian foto editorial yang merekam keseharian mahasiswa Humas dan proses penyusunan strategi komunikasi dengan pencahayaan alami.',
+      'Kumpulan halaman scrapbook buatan tangan berisi foto photobooth, surat kecil, gambar hati, dan potongan huruf warna-warni.',
     story:
-      'Melalui pendekatan dokumenter yang tenang, proyek fotografi ini menyoroti sisi manusiawi di balik ruang kerja komunikasi: catatan tangan, kamera, dan elemen hijau alami yang menciptakan suasana kolaboratif yang hangat dan dapat diandalkan.',
-    tools: ['Kamera Mirrorless 35mm', 'Pencahayaan Alami', 'Color Grading'],
-    deliverables: ['15 Foto Editorial Kampus', 'Kurasi Cerita Visual', 'Tone Warna Konsisten'],
+      'Buat saya, bikin scrapbook adalah cara paling hangat untuk menyimpan cerita bareng sahabat. Mulai dari menggunting huruf satu per satu, menggambar stiker kecil, menempel foto, sampai menulis catatan di kertas hitam agar setiap halaman terasa personal ♡',
+    tools: ['Kertas Craft & Motif', 'Spidol & Pena Gel', 'Foto Cetak & Guntingan'],
+    deliverables: ['Buku Scrapbook LAMO Diary', 'Bingkai Foto Persahabatan', 'Ilustrasi Stiker Buatan Tangan'],
     accent: 'green',
   },
   {
-    id: 'pr-digital-campaign',
+    id: 'volunteer-komunitas',
     number: '03',
-    title: 'Kampanye Humas Digital & Moodboard Konten',
-    category: 'Komunikasi & Editing',
+    title: 'Kegiatan Volunteer Anak & Komunitas Ruang Publik',
+    category: 'Volunteer',
     year: '2026',
-    role: 'Digital PR & Content Creator',
-    image: prCampaignPortfolioImg,
-    imageAlt: 'Spread buku strategi Digital PR, moodboard konten media sosial, dan palet warna hijau sage serta pink pastel',
+    role: 'Volunteer & Community Member',
+    image: '/assets/aistudio/IMG_3233_f69339fb.jpeg',
+    imageAlt: 'Sahla dan tim volunteer berfoto ceria bersama anak-anak memegang hasil kerajinan tangan di depan mural pelangi',
+    imageFit: 'cover',
+    secondaryImage: '/assets/aistudio/F4F66880-9B99-4752-9919-11F65DC3EC8C_b994f4a8.jpeg',
+    secondaryImageAlt: 'Tanda pengenal Community Member pameran instalasi Saling Sangga di Taman Stasiun Manggarai',
     summary:
-      'Perancangan strategi Public Relations digital, penyusunan moodboard konten media sosial, serta penyuntingan materi publikasi editorial.',
+      'Terlibat langsung dalam kegiatan mendampingi anak-anak berkarya serta berpartisipasi sebagai anggota komunitas di pameran instalasi Saling Sangga.',
     story:
-      'Proyek akademik dan kolaborasi kreatif yang memadukan alur funnel komunikasi (Awareness, Engagement, Conversion) dengan estetika visual yang bersih. Setiap aset konten disunting agar mudah dipahami audiens sekaligus menjaga identitas merek tetap konsisten.',
-    tools: ['Strategi PR Digital', 'Content Planning', 'Photo & Layout Editing'],
-    deliverables: ['Dokumen Strategi PR', 'Moodboard Grid Instagram', 'Panduan Tone Visual'],
+      'Ikut kegiatan volunteer selalu bikin hati senang. Selain menemani adik-adik membuat kerajinan tangan dan bermain bersama di ruang belajar, saya juga ikut aktif sebagai Community Member di pameran instalasi ruang publik Saling Sangga di Taman Stasiun Manggarai <3',
+    tools: ['Pendampingan Kreatif', 'Komunikasi Lapangan', 'Koordinasi Komunitas'],
+    deliverables: ['Aktivitas Kreatif Bersama Anak', 'Community Member Saling Sangga', 'Dokumentasi Kegiatan'],
     accent: 'pink',
+  },
+  {
+    id: 'mural-tembok',
+    number: '04',
+    title: 'Kegiatan Melukis Mural Tembok Bersama Tim',
+    category: 'Mural Tembok',
+    year: '2026',
+    role: 'Tim Pelukis Mural',
+    image: '/assets/aistudio/IMG_3215_a94ed736.jpeg',
+    imageAlt: 'Sahla sedang melukis mural tembok bernuansa daun hijau dan oranye bersama rekan tim',
+    imageFit: 'cover',
+    summary:
+      'Mengerjakan pengecatan mural tembok bernuansa alam hijau dan oranye agar ruang kegiatan menjadi lebih ceria dan nyaman.',
+    story:
+      'Di proyek mural tembok ini saya ikut bagian dari sketsa awal sampai mengecat detail dedaunan dan warna-warna cerah di dinding. Walaupun belepotan cat, bekerja bareng tim bikin suasananya tetap seru, tenang, dan hasilnya memuaskan!',
+    tools: ['Cat Tembok', 'Kuas Berbagai Ukuran', 'Sketsa Dinding'],
+    deliverables: ['Lukisan Mural Dinding Ruang Belajar', 'Pewarnaan Detail Flora', 'Kolaborasi Tim Mural'],
+    accent: 'green',
   },
 ];

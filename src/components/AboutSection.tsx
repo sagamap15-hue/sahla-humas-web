@@ -4,7 +4,7 @@ import { PROFILE } from '../data/portfolio';
 
 export function AboutSection() {
   const [portraitError, setPortraitError] = useState(false);
-  const [catError, setCatError] = useState(false);
+  const [badgeError, setBadgeError] = useState(false);
 
   return (
     <section id="tentang" className="border-b border-[#E3E6E1] bg-white py-16 sm:py-20">
@@ -22,8 +22,8 @@ export function AboutSection() {
               <div className="aspect-[4/5] w-full overflow-hidden rounded-xl bg-white">
                 {!portraitError ? (
                   <img
-                    src={PROFILE.photoUrl}
-                    alt="Potret Sahla Aulia untuk bagian Tentang Saya"
+                    src={PROFILE.aboutPhotoUrl}
+                    alt={PROFILE.aboutPhotoAlt}
                     referrerPolicy="no-referrer"
                     onError={() => setPortraitError(true)}
                     className="h-full w-full object-cover object-top"
@@ -52,64 +52,66 @@ export function AboutSection() {
             className="flex flex-col justify-between lg:col-span-7"
           >
             <div>
-              <p className="text-xs font-semibold tracking-wide text-[#D65A78]">Tentang Saya</p>
+              <p className="text-xs font-semibold tracking-wide text-[#D65A78]">Tentang Saya ♡</p>
               <h2
                 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#1D2420] sm:text-3xl lg:text-4xl"
                 style={{ textWrap: 'balance' }}
               >
-                Mengkomunikasikan cerita dengan hati yang tenang dan visual yang hangat.
+                Senang berkarya, bekerja bareng tim, dan menjaga suasana tetap hangat &lt;3
               </h2>
 
               <div className="mt-6 space-y-4 text-base leading-relaxed text-[#525E57]">
                 <p>
                   Halo, saya <strong className="font-semibold text-[#1D2420]">Sahla Aulia</strong>,
-                  mahasiswa Program Studi <strong className="font-semibold text-[#1D2420]">Humas dan Komunikasi Digital</strong> di{' '}
+                  mahasiswa <strong className="font-semibold text-[#1D2420]">Humas dan Komunikasi Digital</strong> di{' '}
                   <strong className="font-semibold text-[#1D2420]">Universitas Negeri Jakarta (UNJ)</strong>.
-                  Saya percaya komunikasi yang baik bukan hanya tentang menyusun kata yang tepat, tetapi juga mendengarkan dengan saksama dan menghadirkan visual yang mudah dirasakan maknanya.
+                  Dalam keseharian, saya dikenal sebagai pribadi yang{' '}
+                  <strong className="font-semibold text-[#2D6A4F]">ceria, dapat diandalkan, dan kalem</strong>.
                 </p>
                 <p>
-                  Dalam tim maupun proyek mandiri, saya dikenal dengan pembawaan yang{' '}
-                  <strong className="font-semibold text-[#2D6A4F]">ceria, dapat diandalkan, dan kalem</strong>.
-                  Di luar perkuliahan seputar Public Relations dan pengelolaan media sosial, saya gemar memotret momen sederhana, menyunting visual, serta menghabiskan waktu luang dengan menggambar ilustrasi.
+                  Di luar tugas kuliah seputar Public Relations dan pengelolaan media sosial, saya paling menikmati waktu saat mengedit konten video, membuat{' '}
+                  <strong className="font-semibold text-[#1D2420]">scrapbook</strong> penuh foto dan catatan kecil, mengikuti kegiatan{' '}
+                  <strong className="font-semibold text-[#1D2420]">volunteer</strong> bersama anak-anak dan komunitas, serta ikut mengecat{' '}
+                  <strong className="font-semibold text-[#1D2420]">mural tembok</strong> bareng teman-teman.
                 </p>
               </div>
             </div>
 
-            {/* Personality & Cat Corner Grid */}
+            {/* Personality & Community Activity Cards */}
             <div className="mt-8 grid grid-cols-1 gap-4 border-t border-[#E3E6E1] pt-6 sm:grid-cols-2">
               <div className="rounded-xl border border-[#E3E6E1] bg-[#FAF9F7] p-4">
-                <p className="text-xs font-semibold text-[#2D6A4F]">Karakter Kerja</p>
+                <p className="text-xs font-semibold text-[#2D6A4F]">Pembawaan Diri</p>
                 <p className="mt-1.5 font-display text-base font-semibold text-[#1D2420]">
                   Ceria · Dapat Diandalkan · Kalem
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-[#525E57]">
-                  Terbiasa menjaga tenggat waktu dengan rapi dan menciptakan suasana kolaborasi yang nyaman.
+                  Suka menjaga kerja tim tetap nyaman, rapi, dan selesai tepat waktu &lt;3
                 </p>
               </div>
 
               <div className="flex items-center gap-3.5 rounded-xl border border-[#E3E6E1] bg-[#FDF3F5] p-4">
                 <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[#F8CED9] bg-white">
-                  {!catError ? (
+                  {!badgeError ? (
                     <img
-                      src={PROFILE.catImageUrl}
-                      alt={PROFILE.catImageAlt}
+                      src={PROFILE.volunteerBadgeUrl}
+                      alt={PROFILE.volunteerBadgeAlt}
                       referrerPolicy="no-referrer"
-                      onError={() => setCatError(true)}
+                      onError={() => setBadgeError(true)}
                       className="h-full w-full object-cover"
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center bg-white text-xs text-[#BA4361]">
-                      Kucing
+                      Volunteer
                     </div>
                   )}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-[#BA4361]">Hobi &amp; Inspirasi</p>
+                  <p className="text-xs font-semibold text-[#BA4361]">Aktivitas Komunitas ♡</p>
                   <p className="mt-1 font-display text-sm font-semibold text-[#1D2420]">
-                    Suka Menggambar &amp; Kucing
+                    Volunteer &amp; Mural Tembok
                   </p>
                   <p className="mt-0.5 text-xs leading-relaxed text-[#525E57]">
-                    Sering menggambar sketsa flora dan kucing manis di waktu luang.
+                    Aktif mendampingi kegiatan anak serta ikut pameran ruang publik Saling Sangga.
                   </p>
                 </div>
               </div>

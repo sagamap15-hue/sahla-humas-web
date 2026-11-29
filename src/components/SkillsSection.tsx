@@ -3,9 +3,9 @@ import { motion } from 'motion/react';
 import { SKILLS, type SkillCategory } from '../data/portfolio';
 
 const FILTER_OPTIONS: { id: SkillCategory; label: string }[] = [
-  { id: 'semua', label: 'Semua Keahlian' },
-  { id: 'komunikasi', label: 'Komunikasi & PR' },
-  { id: 'visual', label: 'Kreatif & Visual' },
+  { id: 'semua', label: 'Semua' },
+  { id: 'kreatif', label: 'Editing, Scrapbook & Mural' },
+  { id: 'komunikasi', label: 'Humas, Sosmed & Volunteer' },
 ];
 
 export function SkillsSection() {
@@ -21,16 +21,15 @@ export function SkillsSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-xs font-semibold tracking-wide text-[#2D6A4F]">Keahlian</p>
+            <p className="text-xs font-semibold tracking-wide text-[#2D6A4F]">Keahlian &amp; Minat</p>
             <h2
               className="mt-2 font-display text-2xl font-bold tracking-tight text-[#1D2420] sm:text-3xl lg:text-4xl"
               style={{ textWrap: 'balance' }}
             >
-              Komunikasi digital yang terstruktur dan kepekaan visual yang kreatif.
+              Hal-hal yang saya suka kerjakan, dari editing sampai kegiatan lapangan &lt;3
             </h2>
           </div>
 
-          {/* Interactive Segmented Filter */}
           <div
             role="tablist"
             aria-label="Filter kategori keahlian"
@@ -58,7 +57,6 @@ export function SkillsSection() {
           </div>
         </div>
 
-        {/* Skills Grid */}
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visibleSkills.map((skill, index) => {
             const isGreen = skill.accent === 'green';
@@ -98,7 +96,6 @@ export function SkillsSection() {
                   </p>
                 </div>
 
-                {/* Unboxed Metadata Highlights */}
                 <div className="mt-6 border-t border-[#E3E6E1] pt-4 text-xs font-medium text-[#525E57]">
                   {skill.highlights.map((item, idx) => (
                     <span key={item}>

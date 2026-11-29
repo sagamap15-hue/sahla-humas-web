@@ -9,9 +9,10 @@ import {
 
 const PROJECT_FILTERS: ProjectCategory[] = [
   'Semua',
-  'Menggambar',
-  'Fotografi',
-  'Komunikasi & Editing',
+  'Editing & Konten',
+  'Scrapbook',
+  'Volunteer',
+  'Mural Tembok',
 ];
 
 export function PortfolioSection() {
@@ -46,16 +47,15 @@ export function PortfolioSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-xs font-semibold tracking-wide text-[#D65A78]">Portofolio Karya</p>
+            <p className="text-xs font-semibold tracking-wide text-[#D65A78]">Karya &amp; Kegiatan ♡</p>
             <h2
               className="mt-2 font-display text-2xl font-bold tracking-tight text-[#1D2420] sm:text-3xl lg:text-4xl"
               style={{ textWrap: 'balance' }}
             >
-              Tiga karya pilihan dari ruang gambar, lensa kamera, dan strategi digital.
+              Dokumentasi editing, scrapbook, volunteer, dan mural tembok yang pernah saya ikuti.
             </h2>
           </div>
 
-          {/* Interactive Filter Controls */}
           <div
             role="tablist"
             aria-label="Filter kategori karya"
@@ -84,10 +84,11 @@ export function PortfolioSection() {
         </div>
 
         {/* Portfolio Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {filteredProjects.map((project, index) => {
             const hasError = Boolean(imageErrors[project.id]);
             const isPink = project.accent === 'pink';
+            const isContain = project.imageFit === 'contain';
 
             return (
               <motion.article
@@ -97,7 +98,7 @@ export function PortfolioSection() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{
                   duration: 0.4,
-                  delay: index * 0.06,
+                  delay: index * 0.05,
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#E3E6E1] bg-[#FAF9F7] transition-colors hover:border-[#C5DACB]"
@@ -109,14 +110,20 @@ export function PortfolioSection() {
                   className="flex h-full flex-col text-left focus-visible:outline-none"
                 >
                   {/* Visual Media Container */}
-                  <div className="aspect-[4/3] w-full overflow-hidden border-b border-[#E3E6E1] bg-[#F2F6F3]">
+                  <div
+                    className={`aspect-[4/3] w-full overflow-hidden border-b border-[#E3E6E1] ${
+                      isContain ? 'bg-[#F2F6F3] p-3' : 'bg-[#F2F6F3]'
+                    }`}
+                  >
                     {!hasError ? (
                       <img
                         src={project.image}
                         alt={project.imageAlt}
                         referrerPolicy="no-referrer"
                         onError={() => markImageError(project.id)}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        className={`h-full w-full transition-transform duration-300 group-hover:scale-[1.03] ${
+                          isContain ? 'object-contain rounded-lg' : 'object-cover'
+                        }`}
                       />
                     ) : (
                       <div className="flex h-full w-full flex-col items-center justify-center bg-[#FDF3F5] p-6 text-center">
@@ -132,14 +139,18 @@ export function PortfolioSection() {
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
                       <div className="flex items-center gap-2 text-xs font-medium text-[#525E57]">
-                        <span className={isPink ? 'text-[#BA4361] font-semibold' : 'text-[#2D6A4F] font-semibold'}>
+                        <span
+                          className={
+                            isPink ? 'font-semibold text-[#BA4361]' : 'font-semibold text-[#2D6A4F]'
+                          }
+                        >
                           {project.category}
                         </span>
                         <span aria-hidden="true">·</span>
                         <span className="tabular-nums">{project.year}</span>
                       </div>
 
-                      <h3 className="mt-2.5 font-display text-xl font-bold tracking-tight text-[#1D2420] group-hover:text-[#2D6A4F] transition-colors">
+                      <h3 className="mt-2.5 font-display text-xl font-bold tracking-tight text-[#1D2420] transition-colors group-hover:text-[#2D6A4F]">
                         {project.title}
                       </h3>
 
@@ -150,8 +161,8 @@ export function PortfolioSection() {
 
                     <div className="mt-6 flex items-center justify-between border-t border-[#E3E6E1] pt-4 text-xs font-semibold text-[#1D2420]">
                       <span>{project.role}</span>
-                      <span className="inline-flex items-center gap-1 text-[#2D6A4F] group-hover:text-[#D65A78] transition-colors">
-                        <span>Detail Karya</span>
+                      <span className="inline-flex items-center gap-1 text-[#2D6A4F] transition-colors group-hover:text-[#D65A78]">
+                        <span>Lihat Ceritanya</span>
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </span>
                     </div>
@@ -203,16 +214,24 @@ export function PortfolioSection() {
               </button>
             </div>
 
-            <div className="mt-5 aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#E3E6E1] bg-[#F2F6F3]">
+            <div
+              className={`mt-5 w-full overflow-hidden rounded-xl border border-[#E3E6E1] bg-[#F2F6F3] ${
+                activeProject.imageFit === 'contain' ? 'max-h-[440px] p-3' : 'aspect-[4/3]'
+              }`}
+            >
               {!imageErrors[activeProject.id] ? (
                 <img
                   src={activeProject.image}
                   alt={activeProject.imageAlt}
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
+                  className={`w-full ${
+                    activeProject.imageFit === 'contain'
+                      ? 'mx-auto max-h-[410px] object-contain rounded-lg'
+                      : 'h-full object-cover'
+                  }`}
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-[#FDF3F5] p-6 text-center">
+                <div className="flex h-64 w-full items-center justify-center bg-[#FDF3F5] p-6 text-center">
                   <span className="font-display text-lg font-bold text-[#BA4361]">
                     {activeProject.title}
                   </span>
@@ -220,10 +239,24 @@ export function PortfolioSection() {
               )}
             </div>
 
+            {activeProject.secondaryImage && (
+              <div className="mt-4 overflow-hidden rounded-xl border border-[#E3E6E1] bg-[#FDF3F5] p-3">
+                <p className="mb-2 text-xs font-semibold text-[#BA4361]">
+                  Foto Pendukung Kegiatan
+                </p>
+                <img
+                  src={activeProject.secondaryImage}
+                  alt={activeProject.secondaryImageAlt ?? activeProject.title}
+                  referrerPolicy="no-referrer"
+                  className="mx-auto max-h-80 w-auto rounded-lg object-contain"
+                />
+              </div>
+            )}
+
             <div className="mt-6 space-y-5">
               <div>
                 <h4 className="font-display text-sm font-semibold text-[#2D6A4F]">
-                  Cerita &amp; Pendekatan Karya
+                  Cerita Singkat &lt;3
                 </h4>
                 <p className="mt-2 text-sm leading-relaxed text-[#525E57] sm:text-base">
                   {activeProject.story}
@@ -233,7 +266,7 @@ export function PortfolioSection() {
               <div className="grid grid-cols-1 gap-4 border-t border-[#E3E6E1] pt-5 sm:grid-cols-2">
                 <div>
                   <h4 className="font-display text-xs font-semibold text-[#1D2420]">
-                    Hasil Utama
+                    Yang Dikerjakan
                   </h4>
                   <ul className="mt-2 space-y-1.5 text-sm text-[#525E57]">
                     {activeProject.deliverables.map((item) => (
@@ -244,7 +277,7 @@ export function PortfolioSection() {
 
                 <div>
                   <h4 className="font-display text-xs font-semibold text-[#1D2420]">
-                    Media &amp; Perangkat
+                    Alat &amp; Pendekatan
                   </h4>
                   <p className="mt-2 text-sm leading-relaxed text-[#525E57]">
                     {activeProject.tools.join(' · ')}

@@ -8,12 +8,13 @@ export function Footer() {
           <span className="font-display font-semibold text-[#1D2420]">{PROFILE.name}</span>
           <span aria-hidden="true" className="mx-2">·</span>
           <span>{PROFILE.program} UNJ</span>
+          <span aria-hidden="true" className="ml-1.5 text-[#D65A78]">&lt;3</span>
         </div>
 
         <div className="flex items-center gap-5">
           <a
             href="#beranda"
-            className="font-medium text-[#2D6A4F] hover:text-[#D65A78] transition-colors whitespace-nowrap shrink-0"
+            className="font-medium text-[#2D6A4F] transition-colors hover:text-[#D65A78] whitespace-nowrap shrink-0"
           >
             Kembali ke atas
           </a>
